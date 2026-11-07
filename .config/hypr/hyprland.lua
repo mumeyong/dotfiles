@@ -264,13 +264,14 @@ bind("SUPER + CTRL + ALT + B", ipc("toggle bar"), "toggle bar")
 bind("ALT + Tab", ipc("run overview"), "overview")
 bind("SUPER + CTRL + S", ipc("run overview"), "overview")
 
--- Screenshots (Ambxst's screenshot tool lets you pick region/window/screen)
-bind("SUPER + Print", ipc("run screenshot"), "screenshot")
-bind("SUPER + SHIFT + Print", ipc("run screenshot"), "screenshot")
-bind("ALT + SHIFT + S", ipc("run screenshot"), "screenshot")
-bind("SUPER + SHIFT + S", ipc("run screenshot"), "screenshot")
-bind("SUPER + F6", ipc("run screenshot"), "screenshot")
-bind("SUPER + SHIFT + F6", ipc("run screenshot"), "screenshot")
+-- Screenshots (screenshot-<mode> is a mumeyong patch to Ambxst; plain
+-- "screenshot" opens the picker)
+bind("SUPER + Print", ipc("run screenshot-screen"), "screenshot (full screen)")
+bind("SUPER + SHIFT + Print", ipc("run screenshot-region"), "screenshot (area)")
+bind("ALT + SHIFT + S", ipc("run screenshot-region"), "screenshot (area)")
+bind("SUPER + SHIFT + S", ipc("run screenshot"), "screenshot (pick mode)")
+bind("SUPER + F6", ipc("run screenshot-screen"), "screenshot (full screen)")
+bind("SUPER + SHIFT + F6", ipc("run screenshot-window"), "screenshot (window)")
 
 -- Windows
 bind("SUPER + Q", win.close(), "close window")

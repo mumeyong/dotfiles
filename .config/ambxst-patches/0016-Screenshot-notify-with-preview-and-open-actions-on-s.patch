@@ -1,0 +1,55 @@
+From 996f0125cdf29a6336bf4ca67d6a2c7374484081 Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Sat, 7 Nov 2026 12:05:53 +0700
+Subject: [PATCH 16/16] Screenshot: notify with preview and open actions on
+ save
+
+---
+ modules/services/Screenshot.qml | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/modules/services/Screenshot.qml b/modules/services/Screenshot.qml
+index 4de61ae..a305bd1 100644
+--- a/modules/services/Screenshot.qml
++++ b/modules/services/Screenshot.qml
+@@ -330,9 +330,37 @@ QtObject {
+             root.captureMode = "normal";
+         } else {
+             root.imageSaved(root.finalPath);
++            root._notifySaved(root.finalPath);
+         }
+     }
+ 
++    function _notifySaved(path) {
++        var slash = path.lastIndexOf("/");
++        var fileName = path.substring(slash + 1);
++        var folder = path.substring(0, slash);
++        Notifications.notifyInternal({
++            "summary": "Screenshot saved",
++            "body": fileName + " · copied to clipboard",
++            "image": "file://" + path,
++            "replaceKey": "screenshot-saved",
++            "actions": [{
++                    "identifier": "open",
++                    "text": "Open"
++                }, {
++                    "identifier": "open-folder",
++                    "text": "Open Folder"
++                }],
++            "actionHandlers": {
++                "open": function () {
++                    Quickshell.execDetached(["xdg-open", path]);
++                },
++                "open-folder": function () {
++                    Quickshell.execDetached(["xdg-open", folder]);
++                }
++            }
++        });
++    }
++
+     property Process openScreenshotsProcess: Process {
+         id: openScreenshotsProcess
+         command: ["xdg-open", ""]
+-- 
+2.47.3
+

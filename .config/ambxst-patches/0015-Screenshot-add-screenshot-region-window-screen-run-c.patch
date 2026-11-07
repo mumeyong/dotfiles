@@ -1,0 +1,92 @@
+From 8b5a81236db84c3bdb927c3fa9d8642bbed513cf Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Sat, 7 Nov 2026 12:05:53 +0700
+Subject: [PATCH 15/16] Screenshot: add screenshot-region/window/screen run
+ commands
+
+---
+ modules/globals/GlobalStates.qml     |  2 ++
+ modules/services/GlobalShortcuts.qml |  7 +++++++
+ modules/tools/ScreenshotTool.qml     | 20 ++++++++++++++++++--
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/modules/globals/GlobalStates.qml b/modules/globals/GlobalStates.qml
+index 63e96ba..7d39e92 100644
+--- a/modules/globals/GlobalStates.qml
++++ b/modules/globals/GlobalStates.qml
+@@ -234,6 +234,8 @@ Singleton {
+     property bool screenshotToolVisible: false
+     // property string screenshotToolMode: "normal" // DEPRECATED
+     property string screenshotCaptureMode: "region" // region, window, screen
++    // Mode requested by `ambxst run screenshot-<mode>`; consumed on open, cleared on close.
++    property string screenshotPresetMode: ""
+     
+     // Global selection state for synchronization
+     property int screenshotSelectionX: 0
+diff --git a/modules/services/GlobalShortcuts.qml b/modules/services/GlobalShortcuts.qml
+index b1aa3be..215bf83 100644
+--- a/modules/services/GlobalShortcuts.qml
++++ b/modules/services/GlobalShortcuts.qml
+@@ -66,6 +66,13 @@ QtObject {
+             case "tools": toggleSimpleModule("tools"); break;
+             case "config": toggleSettings(); break;
+             case "screenshot": Screenshot.initialize(); GlobalStates.screenshotToolVisible = true; break;
++            case "screenshot-region":
++            case "screenshot-window":
++            case "screenshot-screen":
++                Screenshot.initialize();
++                GlobalStates.screenshotPresetMode = command.substring("screenshot-".length);
++                GlobalStates.screenshotToolVisible = true;
++                break;
+             case "screenrecord":
+                 ScreenRecorder.initialize();
+                 if (ScreenRecorder.isRecording) {
+diff --git a/modules/tools/ScreenshotTool.qml b/modules/tools/ScreenshotTool.qml
+index 70e5d96..874835d 100644
+--- a/modules/tools/ScreenshotTool.qml
++++ b/modules/tools/ScreenshotTool.qml
+@@ -97,9 +97,17 @@ PanelWindow {
+     ]
+ 
+     function open() {
++        var preset = GlobalStates.screenshotPresetMode;
++        var idx = 0;
++        for (var i = 0; i < modes.length; i++) {
++            if (modes[i].name === preset) {
++                idx = i;
++                break;
++            }
++        }
+         if (modeGrid)
+-            modeGrid.currentIndex = 0;
+-        GlobalStates.screenshotCaptureMode = "region";
++            modeGrid.currentIndex = idx;
++        GlobalStates.screenshotCaptureMode = modes[idx].name;
+ 
+         screenshotPopup.state = "loading";
+         
+@@ -110,6 +118,7 @@ PanelWindow {
+     function close() {
+         screenshotPopup.state = "idle";
+         GlobalStates.screenshotToolVisible = false;
++        GlobalStates.screenshotPresetMode = "";
+         Screenshot.releaseFrozenFrames();
+         if (Screenshot.captureMode === "ocr" || Screenshot.captureMode === "qr") {
+             Screenshot.captureMode = "normal";
+@@ -148,6 +157,13 @@ PanelWindow {
+                 // Screenshot.fetchWindows();
+                 
+                 modeGrid.forceActiveFocus();
++
++                // `screenshot-screen`: capture the focused monitor right away.
++                if (GlobalStates.screenshotPresetMode === "screen"
++                        && AxctlService.focusedMonitor
++                        && AxctlService.focusedMonitor.name === monitorName) {
++                    screenshotPopup.executeCapture();
++                }
+             }
+         }
+         function onWindowListReady(windows) {
+-- 
+2.47.3
+
