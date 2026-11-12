@@ -1,0 +1,58 @@
+From 14f8f39d27bc94bb6d35d4046d5a0ac619ca27c2 Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Thu, 12 Nov 2026 09:53:41 +0700
+Subject: [PATCH 17/17] Notes: make heading and keyword-sized text resizable
+
+Text pasted as a heading (<h1>, font-size:xx-large) carries a relative
+size that Qt applies over any pixel size, so the font size controls did
+nothing on it. Rewrite those to a plain 12px on load and before a size
+change.
+---
+ modules/widgets/dashboard/notes/NotesTab.qml | 22 +++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/modules/widgets/dashboard/notes/NotesTab.qml b/modules/widgets/dashboard/notes/NotesTab.qml
+index 78aa2a6..77ef07e 100644
+--- a/modules/widgets/dashboard/notes/NotesTab.qml
++++ b/modules/widgets/dashboard/notes/NotesTab.qml
+@@ -128,8 +128,27 @@ Item {
+         noteEditor.forceActiveFocus();
+     }
+ 
++    // Qt keeps heading and keyword sizes (<h1>, font-size:xx-large, usually from
++    // pasted text) as a relative adjustment that overrides any pixel size set
++    // later, so that text can't be resized. Rewrite them as a plain 12px.
++    function normalizeFontSizes(html) {
++        return html.replace(/(style="[^"]*?font-size:\s*)(?:xx-large|x-large|large|medium|small)/g, (match, prefix) => prefix + "12px").replace(/<(\/?)h[1-6](?=[\s>])/g, "<$1p");
++    }
++
+     // Set font size preserving individual character styles
+     function setFontSize(size) {
++        // Text pasted since the note was loaded may still carry relative sizes
++        const html = noteEditor.text;
++        const normalized = normalizeFontSizes(html);
++        if (normalized !== html) {
++            const start = noteEditor.selectionStart;
++            const end = noteEditor.selectionEnd;
++            const scrollY = editorFlickable.contentY;
++            currentNoteContent = normalized;
++            noteEditor.select(start, end);
++            editorFlickable.contentY = scrollY;
++        }
++
+         if (hasSelection()) {
+             let start = noteEditor.selectionStart;
+             let end = noteEditor.selectionEnd;
+@@ -949,7 +968,8 @@ Item {
+         onExited: code => {
+             if (code === 0) {
+                 // Remove trailing newline added by parser
+-                currentNoteContent = stdoutData.replace(/\n$/, '');
++                const content = stdoutData.replace(/\n$/, '');
++                currentNoteContent = currentNoteIsMarkdown ? content : normalizeFontSizes(content);
+ 
+                 // Find title
+                 for (var i = 0; i < allNotes.length; i++) {
+-- 
+2.47.3
+
