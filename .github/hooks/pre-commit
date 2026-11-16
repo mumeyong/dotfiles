@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Dotfiles pre-commit guard: this repo is PUBLIC.
+# Blocks a commit that adds secret-looking files or lines.
+# Bypass a false positive once with: dot commit --no-verify
+set -u
+git=(git --git-dir="$HOME/.dotfiles" --work-tree="$HOME")
+fail=0
+
+# 1) Sensitive file names / folders
+bad_paths='(^|/)(\.ssh|\.gnupg|\.aws|\.kube|\.password-store|keyrings|\.claude[^/]*|gh)/|(^|/)(\.env(\..*)?|.*\.env|\.netrc|\.npmrc|\.pypirc|\.git-credentials|.*_history|id_(rsa|ecdsa|ed25519)[^/]*|.*\.(pem|key|p12|pfx|kdbx|ovpn|gpg|db|sqlite3?))$'
+while IFS= read -r f; do
+  case "$f" in *.env.example) continue ;; esac
+  if [[ "$f" =~ $bad_paths ]]; then
+    echo "BLOCKED file: $f"; fail=1
+  fi
+done < <("${git[@]}" diff --cached --name-only --diff-filter=AM)
+
+# 2) Secret-looking content in added lines
+secret_re='-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{32,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|xox[abpr]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}|(api[_-]?key|secret|token|passw(or)?d|passphrase|client[_-]?secret)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9/+_.=-]{12,}'
+hits=$("${git[@]}" diff --cached -U0 --diff-filter=AM | grep -E '^\+[^+]' | grep -inE -- "$secret_re")
+if [ -n "$hits" ]; then
+  echo "BLOCKED secret-looking lines:"; echo "$hits" | cut -c1-160; fail=1
+fi
+
+if [ $fail -ne 0 ]; then
+  echo
+  echo "Commit stopped: this dotfiles repo is public."
+  echo "Unstage with: dot restore --staged <file>   (or dot commit --no-verify if it's a false positive)"
+  exit 1
+fi

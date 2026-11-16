@@ -18,3 +18,47 @@
 .gnupg/
 .git-credentials
 .docker/config.json
+# Env files and keys (any folder)
+.env
+.env.*
+*.env
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.ovpn
+*.gpg
+id_rsa*
+id_ecdsa*
+id_ed25519*
+# Tool credentials / tokens
+.netrc
+.npmrc
+.pypirc
+.aws/
+.kube/
+.config/gh/
+.config/rclone/
+.config/hub
+.password-store/
+.local/share/keyrings/
+# Browsers, chat and app profiles (logins, cookies)
+.mozilla/
+.config/chromium/
+.config/google-chrome/
+.config/BraveSoftware/
+.config/discord/
+.config/YouTube Music/
+# Personal data: shell history, recent files, Ambxst chats/clipboard
+.zsh_history
+.bash_history
+.python_history
+.lesshst
+.viminfo
+.local/share/recently-used.xbel
+.local/share/ambxst/
+*.db
+*.sqlite
+*.sqlite3
