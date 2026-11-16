@@ -1,0 +1,88 @@
+From 2573e4980c710257551c8c131680996e83a4631b Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Mon, 16 Nov 2026 11:03:56 +0700
+Subject: [PATCH 18/18] SysTray: YouTube Music icon to show/hide (left) or
+ close (right)
+
+---
+ modules/bar/systray/SysTray.qml | 36 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/modules/bar/systray/SysTray.qml b/modules/bar/systray/SysTray.qml
+index ee1392e..a425b07 100644
+--- a/modules/bar/systray/SysTray.qml
++++ b/modules/bar/systray/SysTray.qml
+@@ -1,5 +1,7 @@
+ import QtQuick
+ import QtQuick.Layouts
++import Quickshell
++import Quickshell.Wayland
+ import Quickshell.Services.SystemTray
+ import qs.modules.services
+ import qs.modules.theme
+@@ -24,8 +26,12 @@ StyledRect {
+     readonly property var visibleItems: allItems.filter(item => !hiddenIds.includes(item.id))
+     readonly property var overflowItems: allItems.filter(item => hiddenIds.includes(item.id))
+ 
++    // YouTube Music has no tray icon of its own (it hides in the special:music
++    // scratchpad), so the tray shows one while it runs; click = SUPER+M
++    readonly property bool musicRunning: (ToplevelManager.toplevels?.values ?? []).some(t => (t.appId ?? "").toLowerCase() === "com.github.th-ch.youtube-music")
++
+     // The tray collapses to a chevron-only pill while every icon is in the popup
+-    readonly property bool hasItems: allItems.length > 0
++    readonly property bool hasItems: allItems.length > 0 || musicRunning
+ 
+     // Menu popup currently opened from an icon inside the overflow popup
+     property var activeChildMenu: null
+@@ -107,6 +113,8 @@ StyledRect {
+         anchors.margins: 8
+         spacing: 8
+ 
++        MusicTrayIcon {}
++
+         Repeater {
+             id: rowRepeater
+             model: root.visibleItems
+@@ -132,6 +140,8 @@ StyledRect {
+         anchors.margins: 8
+         spacing: 8
+ 
++        MusicTrayIcon {}
++
+         Repeater {
+             id: columnRepeater
+             model: root.visibleItems
+@@ -150,6 +160,30 @@ StyledRect {
+         }
+     }
+ 
++    component MusicTrayIcon: MouseArea {
++        visible: root.musicRunning
++        Layout.preferredWidth: 20
++        Layout.preferredHeight: 20
++        cursorShape: Qt.PointingHandCursor
++        acceptedButtons: Qt.LeftButton | Qt.RightButton
++        // Left: show/hide (SUPER+M). Right: close the app.
++        onClicked: mouse => {
++            if (mouse.button === Qt.RightButton) {
++                (ToplevelManager.toplevels?.values ?? []).filter(t => (t.appId ?? "").toLowerCase() === "com.github.th-ch.youtube-music").forEach(t => t.close());
++            } else {
++                Quickshell.execDetached(["hyprctl", "eval", "toggle_music()"]);
++            }
++        }
++
++        Image {
++            anchors.fill: parent
++            source: Quickshell.iconPath("youtube-music")
++            sourceSize.width: 40
++            sourceSize.height: 40
++            smooth: true
++        }
++    }
++
+     component ChevronButton: Item {
+         id: chevron
+ 
+-- 
+2.47.3
+

@@ -1,7 +1,7 @@
 From 14f8f39d27bc94bb6d35d4046d5a0ac619ca27c2 Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Thu, 12 Nov 2026 09:53:41 +0700
-Subject: [PATCH 17/17] Notes: make heading and keyword-sized text resizable
+Subject: [PATCH 17/18] Notes: make heading and keyword-sized text resizable
 
 Text pasted as a heading (<h1>, font-size:xx-large) carries a relative
 size that Qt applies over any pixel size, so the font size controls did

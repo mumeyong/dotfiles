@@ -1,7 +1,7 @@
 From b2285fe8558351571eabd1b341275e79beab450d Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Fri, 6 Nov 2026 09:10:14 +0700
-Subject: [PATCH 14/17] Bar: add output device switcher to controls popup
+Subject: [PATCH 14/18] Bar: add output device switcher to controls popup
 
 List audio output devices under the volume/mic/brightness sliders so the
 default sink can be switched from the bar. Uses node nick for short names

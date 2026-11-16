@@ -242,7 +242,8 @@ local locked = { locked = true }
 bind("SUPER + Return", sh(terminal), "terminal")
 bind("SUPER + E", sh(file_manager), "file manager")
 bind("SUPER + B", sh('xdg-open "https://"'), "browser")
-bind("SUPER + M", function()
+-- Global so the Ambxst bar's music button can call it: hyprctl eval 'toggle_music()'
+function toggle_music()
   for _, w in ipairs(hl.get_windows()) do
     if w.class == "com.github.th-ch.youtube-music" then
       hl.dispatch(dsp.workspace.toggle_special("music"))
@@ -250,7 +251,8 @@ bind("SUPER + M", function()
     end
   end
   hl.exec_cmd("youtube-music")
-end, "open/show/hide YouTube Music")
+end
+bind("SUPER + M", toggle_music, "open/show/hide YouTube Music")
 -- Ambxst
 bind("SUPER + D", ipc("run launcher"), "app launcher")
 bind("SUPER + ALT + E", ipc("run emoji"), "emoji picker")
@@ -316,6 +318,7 @@ bind("SUPER + U", dsp.workspace.toggle_special(), "toggle special workspace")
 bind("SUPER + SHIFT + U", win.move({ workspace = "special" }), "move to special workspace")
 bind("SUPER + CTRL + F9", dsp.exec_raw("movecurrentworkspacetomonitor l"), "workspace to left monitor")
 bind("SUPER + CTRL + F10", dsp.exec_raw("movecurrentworkspacetomonitor r"), "workspace to right monitor")
+bind("SUPER + SHIFT + P", sh("~/.config/hypr/scripts/monitor-menu"), "monitor menu (resolution, scale, input)")
 
 -- Media & hardware keys
 -- Play/pause/next/prev/stop and screen brightness keys come from Ambxst's
