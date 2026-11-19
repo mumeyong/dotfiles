@@ -21,6 +21,7 @@ The repo is a **bare git repo**. Files are tracked where they live in `$HOME`, s
 | `.config/kitty/`, `.config/ghostty/` | Terminals |
 | `.local/bin/thunar`, `.local/bin/thunar-kitty-theme`, `.themes/Fleon/` | Thunar in the [owl4ce/dotfiles](https://github.com/owl4ce/dotfiles/tree/ng) Fleon look, recolored to kitty's current palette with a see-through background. The wrapper rebuilds `~/.themes/Fleon-Kitty` whenever the colors change. Fleon is GPL-3.0. |
 | `.config/systemd/user/thunar.service.d/`, `.local/share/applications/thunar*.desktop`, `.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml` | Make every way of opening Thunar use that theme, plus owl4ce's Thunar settings |
+| `.config/firefox/`, `.local/bin/ambxst-firefox`, `.config/systemd/user/ambxst-firefox.*` | Firefox look: container-colored vertical tabs, minimal toolbar, frosted see-through window, styled home page, all in the Ambxst palette. Link `chrome/` and `user.js` into the profile folder. The script regenerates the colors whenever the wallpaper changes (restart Firefox to apply). |
 | `.config/cava/`, `.config/qt5ct/`, `.config/qt6ct/`, `.config/gtk-3.0/`, `.config/gtk-4.0/` | Other theming |
 | `.local/share/flatpak/overrides/org.vinegarhq.Vinegar` | Roblox Studio (Vinegar) audio: `PULSE_LATENCY_MSEC=60`, because Studio's 5 ms default froze the laptop's SOF sound card |
 | `.zshrc` | Shell, including the `dotfiles` alias |

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch Ambxst colors for Firefox theme
+
+[Path]
+PathChanged=%h/.cache/ambxst/colors.json
+PathChanged=%h/.config/ambxst/config/theme.json
+
+[Install]
+WantedBy=default.target

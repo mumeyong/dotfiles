@@ -1,0 +1,40 @@
+@import url("ambxst.css");
+
+/* ============================================================
+   Home / new tab (about:home, about:newtab)
+   ============================================================ */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  :root {
+    --newtab-background-color: transparent !important;
+    --newtab-background-color-secondary: color-mix(in srgb, var(--a-surfaceContainerHigh) 60%, transparent) !important;
+    --newtab-text-primary-color: var(--a-overSurface) !important;
+    --newtab-text-secondary-color: var(--a-overSurfaceVariant) !important;
+    --newtab-element-hover-color: color-mix(in srgb, var(--a-primary) 15%, transparent) !important;
+    --newtab-element-active-color: color-mix(in srgb, var(--a-primary) 25%, transparent) !important;
+    --newtab-primary-action-background: var(--a-primary) !important;
+    --newtab-border-color: var(--a-outlineVariant) !important;
+  }
+
+  html, body, .outer-wrapper {
+    background: transparent !important;
+  }
+  body, input, button {
+    font-family: var(--a-font), sans-serif !important;
+  }
+
+  /* Search box */
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input {
+    background-color: color-mix(in srgb, var(--a-surfaceContainerHigh) 60%, transparent) !important;
+    border: 1px solid var(--a-outlineVariant) !important;
+    border-radius: var(--a-radius) !important;
+    box-shadow: none !important;
+  }
+
+  /* Shortcut tiles */
+  .top-site-outer .tile {
+    background-color: color-mix(in srgb, var(--a-surfaceContainerHigh) 60%, transparent) !important;
+    border-radius: var(--a-radius) !important;
+    box-shadow: none !important;
+  }
+}

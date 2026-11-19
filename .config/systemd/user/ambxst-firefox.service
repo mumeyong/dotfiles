@@ -1,0 +1,6 @@
+[Unit]
+Description=Regenerate Firefox ambxst.css
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/ambxst-firefox

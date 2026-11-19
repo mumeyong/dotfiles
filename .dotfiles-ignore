@@ -62,3 +62,6 @@ id_ed25519*
 *.db
 *.sqlite
 *.sqlite3
+
+# Firefox: generated from the Ambxst palette by ~/.local/bin/ambxst-firefox
+.config/firefox/chrome/ambxst.css
