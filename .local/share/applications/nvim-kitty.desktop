@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim
+GenericName=Text Editor
+Comment=Edit text files in Neovim (kitty)
+Exec=kitty -e /opt/nvim-linux-x86_64/bin/nvim %F
+Icon=nvim
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/x-python;text/x-shellscript;application/x-shellscript;application/json;application/xml;application/toml;application/x-yaml;text/css;text/javascript;application/javascript;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-diff;text/x-lua;text/x-sql;text/x-java;

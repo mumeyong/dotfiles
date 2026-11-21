@@ -65,3 +65,6 @@ id_ed25519*
 
 # Firefox: generated from the Ambxst palette by ~/.local/bin/ambxst-firefox
 .config/firefox/chrome/ambxst.css
+
+# Caches, regenerated at runtime
+.cache/

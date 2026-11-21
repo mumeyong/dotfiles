@@ -12,11 +12,6 @@
     },
     "listeners": [
       {
-        "timeout": 150,
-        "onTimeout": "ambxst brightness -s && $HOME/.config/hypr/scripts/idle-when bat ambxst brightness 10",
-        "onResume": "ambxst brightness -r"
-      },
-      {
         "timeout": 300,
         "onTimeout": "$HOME/.config/hypr/scripts/idle-when bat loginctl lock-session"
       },
@@ -24,11 +19,6 @@
         "timeout": 330,
         "onTimeout": "$HOME/.config/hypr/scripts/idle-when bat ambxst screen off",
         "onResume": "ambxst screen on"
-      },
-      {
-        "timeout": 1800,
-        "onTimeout": "ambxst brightness 10",
-        "onResume": "ambxst brightness -r"
       },
       {
         "timeout": 2100,
