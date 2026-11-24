@@ -1,7 +1,7 @@
 From 2573e4980c710257551c8c131680996e83a4631b Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Mon, 16 Nov 2026 11:03:56 +0700
-Subject: [PATCH 18/19] SysTray: YouTube Music icon to show/hide (left) or
+Subject: [PATCH 18/22] SysTray: YouTube Music icon to show/hide (left) or
  close (right)
 
 ---

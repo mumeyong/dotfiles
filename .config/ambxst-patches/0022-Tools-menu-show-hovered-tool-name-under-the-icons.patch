@@ -1,0 +1,114 @@
+From d49a148f3efeb756755fdec19e0ceef982ce7642 Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 10:09:20 +0700
+Subject: [PATCH 22/22] Tools menu: show hovered tool name under the icons
+
+---
+ modules/components/ActionGrid.qml   | 44 +++++++++++++++++++++++++++--
+ modules/widgets/tools/ToolsMenu.qml |  1 +
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+
+diff --git a/modules/components/ActionGrid.qml b/modules/components/ActionGrid.qml
+index c478ffa..eb36566 100644
+--- a/modules/components/ActionGrid.qml
++++ b/modules/components/ActionGrid.qml
+@@ -17,6 +17,23 @@ FocusScope {
+     property int spacing: 4
+     property int columns: 3 // para layout grid
+     property int textSpacing: 8
++    // Show the hovered/selected action's name under the buttons
++    property bool showLabel: false
++    readonly property int labelGap: 6
++    readonly property int labelHeight: showLabel ? Math.ceil(labelMetrics.height) : 0
++    readonly property string currentLabel: {
++        if (repeater.count === 0 || !actions || !actions[currentIndex])
++            return "";
++        return actions[currentIndex].tooltip || "";
++    }
++
++    TextMetrics {
++        id: labelMetrics
++        text: "Ag"
++        font.family: Config.defaultFont
++        font.pixelSize: Config.theme.fontSize
++        font.weight: Font.DemiBold
++    }
+ 
+     signal actionTriggered(var action)
+ 
+@@ -36,7 +53,7 @@ FocusScope {
+     }
+ 
+     implicitWidth: container.implicitWidth
+-    implicitHeight: container.implicitHeight
++    implicitHeight: container.implicitHeight + (showLabel ? labelHeight + labelGap : 0)
+ 
+     Component.onCompleted: {
+         root.forceActiveFocus();
+@@ -191,6 +208,7 @@ FocusScope {
+         Grid {
+             id: container
+             anchors.centerIn: parent
++            anchors.verticalCenterOffset: root.showLabel ? -(root.labelHeight + root.labelGap) / 2 : 0
+             columns: root.layout === "row" ? root.actions.length : root.columns
+             rows: root.layout === "row" ? 1 : Math.ceil(root.actions.length / root.columns)
+             columnSpacing: root.spacing
+@@ -352,6 +370,13 @@ FocusScope {
+                             }
+                         }
+ 
++                        HoverHandler {
++                            onHoveredChanged: {
++                                if (hovered && actionButton.enabled)
++                                    root.currentIndex = index;
++                            }
++                        }
++
+                         onActiveFocusChanged: {
+                             if (activeFocus) {
+                                 root.currentIndex = index;
+@@ -359,7 +384,7 @@ FocusScope {
+                         }
+ 
+                         StyledToolTip {
+-                            visible: parent.hovered
++                            visible: parent.hovered && !root.showLabel
+                             tooltipText: modelData.tooltip || ""
+                             delay: 500
+                         }
+@@ -376,5 +401,20 @@ FocusScope {
+                 }
+             }
+         }
++
++        Text {
++            visible: root.showLabel
++            anchors.top: container.bottom
++            anchors.topMargin: root.labelGap
++            anchors.horizontalCenter: parent.horizontalCenter
++            width: parent.width
++            text: root.currentLabel
++            elide: Text.ElideRight
++            horizontalAlignment: Text.AlignHCenter
++            font.family: Config.defaultFont
++            font.pixelSize: Config.theme.fontSize
++            font.weight: Font.DemiBold
++            color: Colors.overBackground
++        }
+     }
+ }
+diff --git a/modules/widgets/tools/ToolsMenu.qml b/modules/widgets/tools/ToolsMenu.qml
+index 4d6d54f..743a2a0 100644
+--- a/modules/widgets/tools/ToolsMenu.qml
++++ b/modules/widgets/tools/ToolsMenu.qml
+@@ -11,6 +11,7 @@ ActionGrid {
+     id: root
+ 
+     signal itemSelected
++    showLabel: true
+ 
+     QtObject {
+         id: recordAction
+-- 
+2.47.3
+

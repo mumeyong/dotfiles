@@ -1,0 +1,73 @@
+From 112c25cfb4d141e130858a1eb1c9ad2134ad31f7 Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 10:09:20 +0700
+Subject: [PATCH 20/22] Clipboard: add cancel button and auto-cancel to
+ clear-all confirm
+
+---
+ .../dashboard/clipboard/ClipboardTab.qml      | 42 ++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+
+diff --git a/modules/widgets/dashboard/clipboard/ClipboardTab.qml b/modules/widgets/dashboard/clipboard/ClipboardTab.qml
+index 6153af4..515bd77 100644
+--- a/modules/widgets/dashboard/clipboard/ClipboardTab.qml
++++ b/modules/widgets/dashboard/clipboard/ClipboardTab.qml
+@@ -762,7 +762,7 @@ Item {
+ 
+                 SearchInput {
+                     id: searchInput
+-                    width: parent.width - clearButton.width - parent.spacing
++                    width: parent.width - clearButton.width - parent.spacing - (cancelClearButton.visible ? cancelClearButton.width + parent.spacing : 0)
+                     height: parent.height
+                     text: root.searchText
+                     placeholderText: I18n.t("clipboard.search")
+@@ -907,6 +907,46 @@ Item {
+                     }
+                 }
+ 
++                // Cancel the clear-all confirmation (mouse users had no way out)
++                StyledRect {
++                    id: cancelClearButton
++                    width: 48
++                    height: 48
++                    radius: searchInput.radius
++                    visible: root.clearButtonConfirmState
++                    variant: cancelClearMouseArea.containsMouse ? "focus" : "pane"
++
++                    Text {
++                        anchors.fill: parent
++                        text: Icons.cancel
++                        textFormat: Text.RichText
++                        font.family: Icons.font
++                        font.pixelSize: 20
++                        color: cancelClearButton.item
++                        horizontalAlignment: Text.AlignHCenter
++                        verticalAlignment: Text.AlignVCenter
++                    }
++
++                    MouseArea {
++                        id: cancelClearMouseArea
++                        anchors.fill: parent
++                        hoverEnabled: true
++                        cursorShape: Qt.PointingHandCursor
++                        onClicked: {
++                            root.resetClearButton();
++                            root.clearButtonFocused = false;
++                            searchInput.focusInput();
++                        }
++                    }
++                }
++
++                // Auto-cancel the confirmation if left alone
++                Timer {
++                    interval: 4000
++                    running: root.clearButtonConfirmState && !clearButtonMouseArea.containsMouse && !cancelClearMouseArea.containsMouse
++                    onTriggered: root.resetClearButton()
++                }
++
+                 // Botón de limpiar historial
+                 StyledRect {
+                     id: clearButton
+-- 
+2.47.3
+

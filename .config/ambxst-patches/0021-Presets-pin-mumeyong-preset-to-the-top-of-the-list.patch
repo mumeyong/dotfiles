@@ -1,0 +1,28 @@
+From 62c5a6d5a820c70ca5febc5919bd0b8e21d528e4 Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 10:09:20 +0700
+Subject: [PATCH 21/22] Presets: pin mumeyong preset to the top of the list
+
+---
+ modules/services/PresetsService.qml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/modules/services/PresetsService.qml b/modules/services/PresetsService.qml
+index d222e1c..274e860 100644
+--- a/modules/services/PresetsService.qml
++++ b/modules/services/PresetsService.qml
+@@ -242,8 +242,10 @@ Singleton {
+ 
+                 // Convert map to array
+                 const newPresets = Object.values(presetsMap)
+-                // Sort: Official first (alphabetical), then Custom (alphabetical)
++                // Sort: "mumeyong" pinned first, then Official (alphabetical), then Custom (alphabetical)
+                 newPresets.sort((a, b) => {
++                    if (a.name === "mumeyong" && b.name !== "mumeyong") return -1;
++                    if (b.name === "mumeyong" && a.name !== "mumeyong") return 1;
+                     if (a.isOfficial && !b.isOfficial) return -1;
+                     if (!a.isOfficial && b.isOfficial) return 1;
+                     return a.name.localeCompare(b.name);
+-- 
+2.47.3
+
