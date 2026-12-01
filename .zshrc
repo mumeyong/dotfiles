@@ -52,3 +52,7 @@ alias airpods-reset='pactl set-card-profile bluez_card.EC_73_79_12_8E_EB off && 
 
 # Download YouTube in up to 4K
 alias yt4k='yt-dlp -f "bv*[height<=2160]+ba/b" --merge-output-format mkv -o "~/Videos/%(title)s.%(ext)s"'
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/mumei/.local/bin:$PATH"
