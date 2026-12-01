@@ -128,6 +128,9 @@ hl.config({
     vrr = 0,
     mouse_move_enables_dpms = true,
     focus_on_activate = false,
+    -- If the lock screen breaks (e.g. after resume), let a restarted Ambxst
+    -- take over the lock instead of needing an sddm restart.
+    allow_session_lock_restore = true,
   },
   binds = {
     workspace_back_and_forth = true,
@@ -342,6 +345,10 @@ bind("CTRL + ALT + minus", ipc("brightness -5"), "brightness down", held)
 bind("XF86KbdBrightnessUp", sh("brightnessctl -d '*::kbd_backlight' set +10%"), "keyboard backlight up", held)
 bind("XF86KbdBrightnessDown", sh("brightnessctl -d '*::kbd_backlight' set 10%-"), "keyboard backlight down", held)
 bind("XF86Sleep", ipc("suspend"), "suspend", locked)
+-- Lid: turn off ALL screens (Ambxst's default only turns off the laptop
+-- panel, so the HDMI monitor stayed on). logind ignores the lid when docked.
+bind("switch:on:Lid Switch", ipc("screen off"), "lid closed: all screens off", locked)
+bind("switch:off:Lid Switch", ipc("screen on"), "lid opened: all screens on", locked)
 
 ----------------------------------------------------------------------
 -- Ambxst
