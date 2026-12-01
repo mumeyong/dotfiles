@@ -182,7 +182,26 @@ body {
   background: transparent !important;
 }
 
-/* Step 5: let pages that are transparent (home/new tab) show the glass */
+/* Pages stay solid (no see-through websites) */
 :root {
-  --tabpanel-background-color: transparent !important;
+  --tabpanel-background-color: var(--a-background) !important;
+}
+#tabbrowser-tabpanels {
+  background: var(--a-background) !important;
+}
+
+/* No frame around the page area (vertical tabs/sidebar revamp draws one) */
+#tabbrowser-tabbox,
+#tabbrowser-tabbox * {
+  outline: none !important;
+  box-shadow: none !important;
+}
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer,
+.browserStack,
+.browserStack > browser {
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
 }

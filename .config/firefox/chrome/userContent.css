@@ -5,7 +5,7 @@
    ============================================================ */
 @-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
   :root {
-    --newtab-background-color: transparent !important;
+    --newtab-background-color: var(--a-background) !important;
     --newtab-background-color-secondary: color-mix(in srgb, var(--a-surfaceContainerHigh) 60%, transparent) !important;
     --newtab-text-primary-color: var(--a-overSurface) !important;
     --newtab-text-secondary-color: var(--a-overSurfaceVariant) !important;
@@ -16,7 +16,7 @@
   }
 
   html, body, .outer-wrapper {
-    background: transparent !important;
+    background: var(--a-background) !important;
   }
   body, input, button {
     font-family: var(--a-font), sans-serif !important;
