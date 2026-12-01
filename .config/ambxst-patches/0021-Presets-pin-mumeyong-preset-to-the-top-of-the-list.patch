@@ -1,7 +1,7 @@
 From 62c5a6d5a820c70ca5febc5919bd0b8e21d528e4 Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 10:09:20 +0700
-Subject: [PATCH 21/22] Presets: pin mumeyong preset to the top of the list
+Subject: [PATCH 21/24] Presets: pin mumeyong preset to the top of the list
 
 ---
  modules/services/PresetsService.qml | 4 +++-

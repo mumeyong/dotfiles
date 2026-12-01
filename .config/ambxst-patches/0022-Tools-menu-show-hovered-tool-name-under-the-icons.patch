@@ -1,7 +1,7 @@
 From d49a148f3efeb756755fdec19e0ceef982ce7642 Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 10:09:20 +0700
-Subject: [PATCH 22/22] Tools menu: show hovered tool name under the icons
+Subject: [PATCH 22/24] Tools menu: show hovered tool name under the icons
 
 ---
  modules/components/ActionGrid.qml   | 44 +++++++++++++++++++++++++++--

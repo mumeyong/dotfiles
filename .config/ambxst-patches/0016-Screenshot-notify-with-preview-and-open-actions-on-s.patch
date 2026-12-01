@@ -1,7 +1,7 @@
 From 996f0125cdf29a6336bf4ca67d6a2c7374484081 Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Sat, 7 Nov 2026 12:05:53 +0700
-Subject: [PATCH 16/22] Screenshot: notify with preview and open actions on
+Subject: [PATCH 16/24] Screenshot: notify with preview and open actions on
  save
 
 ---

@@ -1,0 +1,48 @@
+From 349de929acaa94894df44d171d07cc437083a7cf Mon Sep 17 00:00:00 2001
+From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 09:10:12 +0700
+Subject: [PATCH 24/24] powermenu: show button names on hover, fix Log Out for
+ Hyprland Lua config
+
+---
+ modules/widgets/powermenu/PowerMenu.qml | 3 ++-
+ translations/en.json                    | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/modules/widgets/powermenu/PowerMenu.qml b/modules/widgets/powermenu/PowerMenu.qml
+index 653210d..86b28c6 100644
+--- a/modules/widgets/powermenu/PowerMenu.qml
++++ b/modules/widgets/powermenu/PowerMenu.qml
+@@ -8,6 +8,7 @@ ActionGrid {
+     id: root
+ 
+     signal itemSelected
++    showLabel: true
+ 
+     layout: "row"
+     buttonSize: 48
+@@ -43,7 +44,7 @@ ActionGrid {
+         {
+             icon: Icons.logout,
+             tooltip: I18n.t("powermenu.exit_axctl"),
+-            command: "axctl system exit"
++            command: "hyprctl eval 'hl.dispatch(hl.dsp.exit())'"
+         },
+         {
+             icon: Icons.reboot,
+diff --git a/translations/en.json b/translations/en.json
+index e0d6b3e..f09815d 100644
+--- a/translations/en.json
++++ b/translations/en.json
+@@ -569,7 +569,7 @@
+   "power_profile.balanced": "Balanced",
+   "power_profile.performance": "Performance",
+   "power_profile.power_save": "Power Save",
+-  "powermenu.exit_axctl": "Exit AxctlService",
++  "powermenu.exit_axctl": "Log Out",
+   "powermenu.hibernate": "Hibernate",
+   "powermenu.lock_session": "Lock Session",
+   "powermenu.power_off": "Power Off",
+-- 
+2.47.3
+

@@ -1,7 +1,7 @@
 From 7852fcf1e613f1fa6e902bd78a63c27e1a6cbcce Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Sun, 22 Nov 2026 00:49:21 +0700
-Subject: [PATCH 19/22] Battery: show charge/discharge watts in bar tooltip and
+Subject: [PATCH 19/24] Battery: show charge/discharge watts in bar tooltip and
  popup
 
 ---

@@ -1,7 +1,7 @@
 From 112c25cfb4d141e130858a1eb1c9ad2134ad31f7 Mon Sep 17 00:00:00 2001
 From: "mumeyong.dev" <64839630+mumeyong@users.noreply.github.com>
 Date: Tue, 24 Nov 2026 10:09:20 +0700
-Subject: [PATCH 20/22] Clipboard: add cancel button and auto-cancel to
+Subject: [PATCH 20/24] Clipboard: add cancel button and auto-cancel to
  clear-all confirm
 
 ---
